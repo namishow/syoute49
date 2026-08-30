@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究：大日本帝国憲法マスター</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+        
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            background: linear-gradient(135deg, #091526 0%, #112240 40%, #1d1b38 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+
+        .title-font {
+            font-family: 'Kiwi Maru', serif;
+        }
+
+        .glass-card {
+            background: rgba(23, 37, 63, 0.85);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.6), 0 8px 12px -6px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-option {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(30, 58, 95, 0.85);
+            border: 2px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-option:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: rgba(40, 75, 120, 0.95);
+            border-color: #38bdf8;
+            box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25);
+        }
+
+        .btn-correct {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+            border-color: #34d399 !important;
+            color: white !important;
+            animation: pulse-green 0.4s ease-in-out;
+        }
+
+        .btn-wrong {
+            background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%) !important;
+            border-color: #fb7185 !important;
+            color: white !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .progress-bar-fill {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(9, 21, 38, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen p-3 md:p-6 justify-between">
+
+    <!-- Header Controls -->
+    <header class="max-w-4xl w-full mx-auto flex flex-wrap justify-between items-center gap-2 mb-4 px-2">
+        <div class="flex items-center gap-3">
+            <span class="bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-black text-xs md:text-sm px-3 py-1 rounded-full shadow-lg">高校日本史探究</span>
+            <h1 class="text-lg md:text-2xl font-bold title-font text-sky-300 flex items-center gap-2">
+                <i class="fa-solid fa-landmark text-amber-400"></i> 大日本帝国憲法
+            </h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <!-- BGM Toggle Button -->
+            <button id="bgmToggleBtn" onclick="toggleBGM()" class="glass-card px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2 text-slate-300">
+                <i id="bgmIcon" class="fa-solid fa-music text-slate-400"></i>
+                <span id="bgmStatus">BGM: OFF</span>
+            </button>
+            <!-- Sound Effects Toggle -->
+            <button id="sfxToggleBtn" onclick="toggleSFX()" class="glass-card px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2 text-sky-400">
+                <i id="sfxIcon" class="fa-solid fa-volume-high"></i>
+                <span id="sfxStatus">効果音: ON</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl w-full mx-auto my-auto">
+        
+        <!-- START SCREEN -->
+        <div id="startScreen" class="glass-card rounded-2xl p-6 md:p-10 text-center space-y-6">
+            <div class="inline-block bg-sky-500/10 p-5 rounded-full text-sky-400 text-5xl md:text-6xl mb-2 border border-sky-500/30">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <h2 class="text-2xl md:text-4xl font-black title-font text-white">立憲国家の完成！大日本帝国憲法</h2>
+            <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
+                授業プリント No.49「大日本帝国憲法」を完全攻略！<br>
+                私擬憲法・伊藤博文の渡欧・内閣制度・憲法発布・民法典論争（ボアソナードvs穂積八束）・地方自治制（山県有朋）まで重要ポイントを網羅した決定版クイズアプリです。
+            </p>
+
+            <!-- Mode Selector Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left my-6">
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-sky-500/20 hover:border-sky-500/50 transition">
+                    <div class="text-sky-300 font-bold mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i> 全問挑戦モード
+                    </div>
+                    <div class="text-xs text-slate-400">プリント掲載の全18問を出題。基礎概念から条文・地方制度まで完璧に復習！</div>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-rose-500/20 hover:border-rose-500/50 transition">
+                    <div class="text-rose-300 font-bold mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> スピードアタック
+                    </div>
+                    <div class="text-xs text-slate-400">1問10秒の制限時間！即答力と人名・年号の暗記精度を高める集中モード。</div>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-amber-500/20 hover:border-amber-500/50 transition">
+                    <div class="text-amber-300 font-bold mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll"></i> 憲法条文・論争特化
+                    </div>
+                    <div class="text-xs text-slate-400">「民法典論争」「天皇大権」「枢密院」などの重要史料・論点問題。</div>
+                </div>
+            </div>
+
+            <!-- Start Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                <button onclick="startQuiz('all')" class="bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-black text-lg px-8 py-3.5 rounded-xl shadow-lg hover:shadow-sky-500/25 transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-play mr-2"></i>全問モードでスタート (18問)
+                </button>
+                <button onclick="startQuiz('speed')" class="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-black text-lg px-8 py-3.5 rounded-xl shadow-lg hover:shadow-rose-500/25 transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-stopwatch mr-2"></i>スピードテスト (10秒制限)
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quizScreen" class="glass-card rounded-2xl p-5 md:p-8 hidden relative">
+            
+            <!-- Top Status Bar -->
+            <div class="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-700/80 mb-6">
+                <div class="flex items-center gap-3">
+                    <span id="questionCategory" class="text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 px-3 py-1 rounded-full">
+                        分野
+                    </span>
+                    <span id="questionCounter" class="text-sm font-bold text-slate-300">
+                        第 1 / 18 問
+                    </span>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Timer (Speed Mode) -->
+                    <div id="timerContainer" class="hidden flex items-center gap-1.5 text-rose-400 font-black text-lg bg-rose-950/50 border border-rose-800/60 px-3 py-0.5 rounded-lg">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="timerText">10</span>s
+                    </div>
+                    <!-- Streak -->
+                    <div class="flex items-center gap-1 text-amber-400 font-bold text-sm">
+                        <i class="fa-solid fa-fire text-orange-500"></i>
+                        <span id="streakCount">0</span> 連続正解
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-800 h-2.5 rounded-full mb-6 overflow-hidden border border-slate-700">
+                <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-sky-400 h-full w-0 progress-bar-fill"></div>
+            </div>
+
+            <!-- Question Area -->
+            <div class="mb-6">
+                <h3 id="questionText" class="text-lg md:text-xl font-bold leading-relaxed text-white">
+                    問題文がここに入ります。
+                </h3>
+                
+                <!-- Historical Document / Quote Box -->
+                <div id="sourceBox" class="hidden mt-4 bg-slate-900/90 border-l-4 border-amber-400 p-4 rounded-r-lg text-sm text-slate-200 font-serif leading-relaxed whitespace-pre-wrap">
+                    <!-- Historical Document Quote -->
+                </div>
+            </div>
+
+            <!-- Choice Options Grid -->
+            <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                <!-- Option Buttons inserted dynamically -->
+            </div>
+
+            <!-- Explanation & Answer Result Box -->
+            <div id="explanationContainer" class="hidden bg-slate-900/95 border border-sky-900/60 p-5 rounded-xl mb-6 space-y-3 shadow-inner">
+                <div class="flex items-center gap-2 font-bold text-lg" id="resultHeader">
+                    <!-- Dynamic Result Header -->
+                </div>
+                <p id="explanationText" class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    解説テキスト
+                </p>
+                <div class="text-right pt-2">
+                    <button id="nextBtn" onclick="nextQuestion()" class="bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-400 hover:to-sky-400 text-white font-black px-6 py-2.5 rounded-lg text-sm transition flex items-center gap-2 ml-auto shadow-md">
+                        次の問題へ <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="resultScreen" class="glass-card rounded-2xl p-6 md:p-10 hidden text-center space-y-6">
+            <div id="rankBadge" class="inline-block bg-sky-500/20 border border-sky-500/40 text-sky-300 font-black text-lg px-6 py-2 rounded-full">
+                ランク判定中...
+            </div>
+            
+            <h2 class="text-3xl md:text-5xl font-black title-font text-white" id="scoreTitle">解答終了！</h2>
+            
+            <div class="flex justify-center items-baseline gap-2 my-4">
+                <span class="text-slate-400 text-lg">正解数：</span>
+                <span id="finalScore" class="text-5xl md:text-6xl font-black text-sky-400">0</span>
+                <span class="text-slate-400 text-2xl" id="totalQuestionsText">/ 18</span>
+            </div>
+
+            <p id="resultComment" class="text-slate-300 text-base md:text-lg max-w-xl mx-auto">
+                評定コメントがここに入ります。
+            </p>
+
+            <!-- Comprehensive Review Section -->
+            <div class="text-left bg-slate-900/80 border border-slate-800 rounded-xl p-4 max-h-80 overflow-y-auto my-6">
+                <h4 class="font-bold text-sky-300 mb-3 flex items-center gap-2 sticky top-0 bg-slate-900 py-1 z-10 border-b border-slate-800">
+                    <i class="fa-solid fa-book-bookmark"></i> 復習ノート (今回の問題と解説一覧)
+                </h4>
+                <div id="reviewList" class="space-y-3 divide-y divide-slate-800">
+                    <!-- Review Items -->
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+                <button onclick="restartQuiz()" class="bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-black px-8 py-3 rounded-xl transition shadow-lg">
+                    <i class="fa-solid fa-rotate-right mr-2"></i>もう一度挑戦
+                </button>
+                <button onclick="showStartScreen()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-6 py-3 rounded-xl transition">
+                    <i class="fa-solid fa-house mr-2"></i>タイトルへ戻る
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl w-full mx-auto text-center text-xs text-slate-500 pt-6 pb-2">
+        日本史探究 定期テスト・大学受験対策 | No.49 大日本帝国憲法 完全対応
+    </footer>
+
+    <script>
+        /**
+         * Web Audio API Synthesizer for Reliable Audio Output without External Assets.
+         */
+        class AudioSynth {
+            constructor() {
+                this.ctx = null;
+                this.isBgmPlaying = false;
+                this.sfxEnabled = true;
+                this.bgmEnabled = false;
+                this.bgmInterval = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playCorrect() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                
+                // Imperial chime sequence (C5 -> E5 -> G5)
+                const notes = [523.25, 659.25, 783.99];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    
+                    gain.gain.setValueAtTime(0, now + idx * 0.08);
+                    gain.gain.linearRampToValueAtTime(0.25, now + idx * 0.08 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+                    
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.4);
+                });
+            }
+
+            playWrong() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                
+                // Dissonant low buzzer
+                const osc1 = this.ctx.createOscillator();
+                const osc2 = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'sawtooth';
+                osc1.frequency.setValueAtTime(130.81, now); // C3
+                osc2.frequency.setValueAtTime(138.59, now); // C#3
+
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 0.45);
+                osc2.stop(now + 0.45);
+            }
+
+            playFanfare() {
+                if (!this.sfxEnabled) return;
+                this.init();
+                const sequence = [
+                    { freq: 523.25, duration: 0.12 }, // C5
+                    { freq: 659.25, duration: 0.12 }, // E5
+                    { freq: 783.99, duration: 0.12 }, // G5
+                    { freq: 1046.50, duration: 0.5 }  // C6
+                ];
+                let timeOffset = 0;
+                sequence.forEach(item => {
+                    const now = this.ctx.currentTime + timeOffset;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(item.freq, now);
+
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.3, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + item.duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + item.duration);
+
+                    timeOffset += item.duration * 0.8;
+                });
+            }
+
+            startBGM() {
+                this.init();
+                this.bgmEnabled = true;
+                if (this.isBgmPlaying) return;
+                this.isBgmPlaying = true;
+
+                // Stately Court Synth Ambient Theme
+                const scale = [261.63, 293.66, 329.63, 392.00, 440, 523.25]; // Major Pentatonic
+                let step = 0;
+
+                this.bgmInterval = setInterval(() => {
+                    if (!this.bgmEnabled || !this.isBgmPlaying) return;
+                    const now = this.ctx.currentTime;
+                    const freq = scale[step % scale.length];
+                    step = (step + Math.floor(Math.random() * 3) + 1) % scale.length;
+
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.03, now + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                }, 450);
+            }
+
+            stopBGM() {
+                this.bgmEnabled = false;
+                this.isBgmPlaying = false;
+                if (this.bgmInterval) {
+                    clearInterval(this.bgmInterval);
+                    this.bgmInterval = null;
+                }
+            }
+        }
+
+        const sound = new AudioSynth();
+
+        function toggleBGM() {
+            sound.init();
+            if (sound.bgmEnabled) {
+                sound.stopBGM();
+                document.getElementById('bgmStatus').innerText = 'BGM: OFF';
+                document.getElementById('bgmIcon').className = 'fa-solid fa-music text-slate-400';
+            } else {
+                sound.startBGM();
+                document.getElementById('bgmStatus').innerText = 'BGM: ON';
+                document.getElementById('bgmIcon').className = 'fa-solid fa-music text-sky-400 animate-pulse';
+            }
+        }
+
+        function toggleSFX() {
+            sound.sfxEnabled = !sound.sfxEnabled;
+            const status = document.getElementById('sfxStatus');
+            const icon = document.getElementById('sfxIcon');
+            if (sound.sfxEnabled) {
+                status.innerText = '効果音: ON';
+                icon.className = 'fa-solid fa-volume-high text-sky-400';
+            } else {
+                status.innerText = '効果音: OFF';
+                icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+            }
+        }
+
+        // --- QUESTION BANK (100% Based on PDF No.49 大日本帝国憲法) ---
+        const questionBank = [
+            {
+                id: 1,
+                category: "私擬憲法",
+                question: "国会開設の勅諭(1881年)を受け、民権派が自主的に作成した憲法草案の総称を何といいますか？",
+                source: null,
+                options: ["私擬憲法", "欽定憲法", "超然憲法", "暫定憲法"],
+                answer: 0,
+                explanation: "民権派は自由な憲法構想を練り、【私擬憲法】を作成しました。交詢社の「私擬憲法案」、立志社の「日本憲法見込案」、植木枝盛の「東洋大日本国国憲按」などが知られます。"
+            },
+            {
+                id: 2,
+                category: "憲法調査とヨーロッパ派遣",
+                question: "1882〜1883年に政府から憲法調査のためヨーロッパへ派遣され、ドイツ流（プロイセン流）憲法理論を学んだ人物は誰ですか？",
+                source: null,
+                options: ["伊藤博文", "山県有朋", "大隈重信", "井上馨"],
+                answer: 0,
+                explanation: "【伊藤博文】はベルリン大学のグナイストやウィーン大学のシュタインから、君主権の強いプロイセン（ドイツ）流憲法理論を学びました。"
+            },
+            {
+                id: 3,
+                category: "華族令",
+                question: "1884年に制定され、公・侯・伯・子・男の五爵を授けて「皇室の藩屏」とし、将来の上院（貴族院）の選出母体とした法令は何ですか？",
+                source: null,
+                options: ["華族令", "貴族院令", "宗室令", "華族身分法"],
+                answer: 0,
+                explanation: "1884年の【華族令】により、旧公家・大名や維新の功臣に公・侯・伯・子・男の5つの爵位を与え、帝国議会の上院（貴族院）の基礎を固めました。"
+            },
+            {
+                id: 4,
+                category: "内閣制度の創設",
+                question: "1885年、従来の太政官制を廃止して行政機構を強化するために創設され、初代内閣総理大臣に伊藤博文が就任した制度は何ですか？",
+                source: null,
+                options: ["内閣制度", "省庁制", "太政官改革", "枢密院制度"],
+                answer: 0,
+                explanation: "1885年に【内閣制度】が成立し、太政官制は廃止されました。初代内閣総理大臣には長州藩出身の伊藤博文（当時45歳）が就任しました。"
+            },
+            {
+                id: 5,
+                category: "内閣制度と宮中・府中の別",
+                question: "1885年の内閣制度発足時、宮中（皇室）と府中（政府）を分離するため、内閣の外に置かれた皇室事務を司る官庁は何ですか？",
+                source: null,
+                options: ["宮内省", "内務省", "司法省", "式部省"],
+                answer: 0,
+                explanation: "政治と皇室を分離（宮中・府中の別）するため、【宮内省】（宮内大臣）は内閣の枠外に置かれ、さらに宮中に内大臣府が設置されました。"
+            },
+            {
+                id: 6,
+                category: "憲法草案の作成",
+                question: "伊藤博文・井上毅・金子堅太郎・伊藤巳代治らが憲法草案を作成する際、外国人顧問として助言を与えたドイツ人法学者は誰ですか？",
+                source: null,
+                options: ["ロエスレル（とモッセ）", "ボアソナード", "フェノロサ", "モルガン"],
+                answer: 0,
+                explanation: "憲法草案の作成にあたっては、ドイツ人顧問の【ロエスレル】や【モッセ】が助言を行い、民権派の反対を抑えるため極めて厳重な「秘密主義」のもとで起草されました。"
+            },
+            {
+                id: 7,
+                category: "枢密院",
+                question: "1888年に設置された天皇の最高諮問機関で、初代議長に伊藤博文が就任し、憲法草案を秘密審議した組織は何ですか？",
+                source: null,
+                options: ["枢密院", "元老院", "大審院", "制度取調局"],
+                answer: 0,
+                explanation: "【枢密院】は天皇の諮問機関として1888年に設置され、伊藤博文が初代議長となって大日本帝国憲法案を審議しました。"
+            },
+            {
+                id: 8,
+                category: "憲法発布",
+                question: "1889年2月11日、黒田清隆内閣のもとで発布された大日本帝国憲法は、どのような性質を持つ憲法ですか？",
+                source: null,
+                options: ["欽定憲法", "民定憲法", "協約憲法", "共和制憲法"],
+                answer: 0,
+                explanation: "大日本帝国憲法は、天皇が定めて国民（臣民）に与える【欽定憲法】（きんていけんぽう）の形式をとって発布されました。"
+            },
+            {
+                id: 9,
+                category: "憲法条文（史料）",
+                question: "【史料問題】大日本帝国憲法第1条の「大日本帝国ハ◯◯◯◯ノ天皇之ヲ統治ス」に入る適切な語句はどれですか？",
+                source: "『大日本帝国憲法』\n第一条 大日本帝国ハ万世一系ノ天皇之ヲ統治ス。\n第三条 天皇ハ神聖ニシテ侵スベカラズ。",
+                options: ["万世一系", "神聖不可侵", "皇統連綿", "天武至上"],
+                answer: 0,
+                explanation: "第1条には「大日本帝国ハ万世一系ノ天皇之ヲ統治ス」と記され、第3条では「天皇ハ神聖ニシテ侵スベカラズ」と規定されました。"
+            },
+            {
+                id: 10,
+                category: "天皇大権",
+                question: "大日本帝国憲法において、陸海軍の統帥権、宣戦・講和、緊急勅令の出令など、議会の同意なしに天皇が行使できる強大な権限を何といいますか？",
+                source: null,
+                options: ["天皇大権", "統帥権の独立", "立法権の専断", "司法保留権"],
+                answer: 0,
+                explanation: "天皇は統治権の総覧者であり、陸海軍の統帥権・宣戦講和・条約締結・緊急勅令などの強大な【天皇大権】を有していました。"
+            },
+            {
+                id: 11,
+                category: "内閣と国務大臣の責任",
+                question: "大日本帝国憲法下の国務大臣（閣僚）に関する記述として正しいものはどれですか？",
+                source: null,
+                options: [
+                    "天皇に対してのみ個々に責任を負う（輔弼責任）",
+                    "帝国議会に対して連帯して責任を負う",
+                    "衆議院の指名によって選出される",
+                    "内閣総理大臣が罷免権を完全に握っている"
+                ],
+                answer: 0,
+                explanation: "国務大臣は天皇を「輔弼（ほひつ）」し、【天皇に対してのみ個々に責任を負う】とされ、議会に対する責任（議院内閣制）は不明確でした。"
+            },
+            {
+                id: 12,
+                category: "帝国議会",
+                question: "帝国議会を構成する「貴族院」と「衆議院」のうち、衆議院にのみ認められていた特別な権限は何ですか？",
+                source: null,
+                options: ["予算先議権", "条約批准権", "内閣不信任決議の即時拘束力", "憲法改正発案権"],
+                answer: 0,
+                explanation: "帝国議会は両院（貴族院・衆議院）対等に近い権限を持ちましたが、公選議員からなる衆議院には【予算先議権】（予算を先に審議する権限）が認められました。"
+            },
+            {
+                id: 13,
+                category: "臣民の権利",
+                question: "大日本帝国憲法において、国民（臣民）の権利や自由はどのように保障されていましたか？",
+                source: null,
+                options: [
+                    "「法律の範囲内」でのみ認められる（法律の保留）",
+                    "侵すことのできない永久の権利として無条件保障",
+                    "憲法上、権利は一切認められていなかった",
+                    "最高裁判所の違憲審査により完全に保護"
+                ],
+                answer: 0,
+                explanation: "国民は「臣民」と位置づけられ、信教・言論・集会などの権利は「法律ノ保留」（法律の範囲内でのみ認める）という制限がついていました。"
+            },
+            {
+                id: 14,
+                category: "民法典論争（史料）",
+                question: "【史料問題】フランス人ボアソナードが起草した旧民法に対し、東京帝国大学教授の穂積八束が論文を発表して批判した有名なフレーズはどれですか？",
+                source: "穂積八束の論文（1891年）\n「◯◯出デテ忠孝亡ブ」\nフランス流の個人主義的な民法が日本の伝統的家族制度や忠孝の道を壊すと激しく批判した。",
+                options: ["民法出デテ忠孝亡ブ", "憲法出デテ皇室滅ぶ", "民法出デテ家父長破滅す", "商法出デテ倫理失わる"],
+                answer: 0,
+                explanation: "穂積八束は「【民法出デテ忠孝亡ブ】」と題する論文を発表し、ボアソナード民法（フランス流）を家制度を壊すものとして批判（民法典論争）しました。"
+            },
+            {
+                id: 15,
+                category: "民法典論争の結末",
+                question: "民法典論争の結果、旧民法の施行は延期され、1898年に新たに施行された修正民法はどの国の法律を主に手本としましたか？",
+                source: null,
+                options: ["ドイツ", "フランス", "イギリス", "アメリカ"],
+                answer: 0,
+                explanation: "民法典論争の結果、旧民法は施行延期となり、1898年に【ドイツ】流の修正民法が成立・施行され、戸主権や夫権の強い家制度が確立されました。"
+            },
+            {
+                id: 16,
+                category: "地方制度の整備",
+                question: "明治時代の中央集権的な地方自治制度の基礎を固めた人物で、ドイツ人モッセの助言を受けて制度を設計した内務卿・内務大臣は誰ですか？",
+                source: null,
+                options: ["山県有朋", "伊藤博文", "井上馨", "松方正義"],
+                answer: 0,
+                explanation: "【山県有朋】はドイツ人モッセの助言を受け、中央集権的で官僚統制の強い地方自治制（市制・町村制、府県制・郡制）を作り上げました。"
+            },
+            {
+                id: 17,
+                category: "地方自治制の年代",
+                question: "山県有朋のもとで制定された「市制・町村制」と「府県制・郡制」の制定年（西暦）の正しい組み合わせはどれですか？",
+                source: null,
+                options: [
+                    "市制・町村制：1888年 ／ 府県制・郡制：1890年",
+                    "市制・町村制：1885年 ／ 府県制・郡制：1889年",
+                    "市制・町村制：1890年 ／ 府県制・郡制：1898年",
+                    "市制・町村制：1884年 ／ 府県制・郡制：1888年"
+                ],
+                answer: 0,
+                explanation: "【1888年】に「市制・町村制」、【1890年】に「府県制・郡制」が制定され、中央政府（内務大臣・府県知事）が強い監督権を持つ仕組みが完成しました。"
+            },
+            {
+                id: 18,
+                category: "地方選挙の選挙権",
+                question: "1888年に制定された「市制・町村制」において、市会や町村会の議員を選ぶ「公民」（選挙権者）の資格要件として正しいものはどれですか？",
+                source: null,
+                options: [
+                    "25歳以上の男性で、直接国税2円以上納入者",
+                    "20歳以上のすべての男子",
+                    "30歳以上の男子で、地租15円以上納入者",
+                    "25歳以上の男女で、直接国税10円以上納入者"
+                ],
+                answer: 0,
+                explanation: "市制・町村制の「公民」（選挙権）は【25歳以上の男性で、直接国税2円以上納入】する者に限定されていました。"
+            }
+        ];
+
+        // --- QUIZ STATE ---
+        let currentQuizList = [];
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let isSpeedMode = false;
+        let timer = null;
+        let timeLeft = 10;
+        let userAnswers = [];
+
+        // DOM Elements
+        const startScreen = document.getElementById('startScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+
+        function startQuiz(mode) {
+            sound.init();
+            isSpeedMode = (mode === 'speed');
+            currentQuizList = [...questionBank];
+
+            // Shuffle questions
+            currentQuizList.sort(() => Math.random() - 0.5);
+
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            userAnswers = [];
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            document.getElementById('timerContainer').className = isSpeedMode ? 
+                "flex items-center gap-1.5 text-rose-400 font-black text-lg bg-rose-950/50 border border-rose-800/60 px-3 py-0.5 rounded-lg" : "hidden";
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentIndex >= currentQuizList.length) {
+                endQuiz();
+                return;
+            }
+
+            const q = currentQuizList[currentIndex];
+
+            // Update Header Status
+            document.getElementById('questionCategory').innerText = q.category;
+            document.getElementById('questionCounter').innerText = `第 ${currentIndex + 1} / ${currentQuizList.length} 問`;
+            document.getElementById('streakCount').innerText = streak;
+            document.getElementById('questionText').innerText = q.question;
+
+            // Historical Source Citation
+            const sourceBox = document.getElementById('sourceBox');
+            if (q.source) {
+                sourceBox.innerText = q.source;
+                sourceBox.classList.remove('hidden');
+            } else {
+                sourceBox.classList.add('hidden');
+            }
+
+            // Progress Bar
+            const progressPct = ((currentIndex) / currentQuizList.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPct}%`;
+
+            // Hide Explanation
+            document.getElementById('explanationContainer').classList.add('hidden');
+
+            // Render Options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-option text-left p-4 rounded-xl font-bold text-sm md:text-base text-slate-100 flex items-start gap-3 w-full';
+                btn.innerHTML = `
+                    <span class="bg-sky-950/80 text-sky-300 w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5 border border-sky-700/50">${idx + 1}</span>
+                    <span>${optText}</span>
+                `;
+                btn.onclick = () => checkAnswer(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            if (isSpeedMode) {
+                resetTimer();
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timeLeft = 10;
+            document.getElementById('timerText').innerText = timeLeft;
+
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timerText').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    checkAnswer(-1); // Timeout
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isSpeedMode) clearInterval(timer);
+
+            const q = currentQuizList[currentIndex];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.querySelectorAll('.btn-option');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            userAnswers.push({
+                question: q.question,
+                category: q.category,
+                userChoice: selectedIndex >= 0 ? q.options[selectedIndex] : "時間切れ",
+                correctChoice: q.options[q.answer],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            if (isCorrect) {
+                score++;
+                streak++;
+                sound.playCorrect();
+                if (selectedIndex >= 0) {
+                    buttons[selectedIndex].classList.add('btn-correct');
+                }
+                document.getElementById('resultHeader').innerHTML = `
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-2xl"></i>
+                    <span class="text-emerald-400">正解！ 素晴らしい知識です！</span>
+                `;
+            } else {
+                streak = 0;
+                sound.playWrong();
+                if (selectedIndex >= 0) {
+                    buttons[selectedIndex].classList.add('btn-wrong');
+                }
+                buttons[q.answer].classList.add('btn-correct');
+                
+                document.getElementById('resultHeader').innerHTML = `
+                    <i class="fa-solid fa-circle-xmark text-rose-400 text-2xl"></i>
+                    <span class="text-rose-400">${selectedIndex === -1 ? '時間切れ！' : '惜しい！不正解です'}</span>
+                `;
+            }
+
+            document.getElementById('explanationText').innerText = q.explanation;
+            document.getElementById('explanationContainer').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            showQuestion();
+        }
+
+        function endQuiz() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('totalQuestionsText').innerText = `/ ${currentQuizList.length}`;
+
+            const ratio = score / currentQuizList.length;
+            let rankText = "";
+            let rankClass = "";
+            let comment = "";
+
+            if (ratio === 1) {
+                rankText = "SSS級：大日本帝国憲法マスター！";
+                rankClass = "bg-sky-500/20 text-sky-300 border-sky-500/50";
+                comment = "パーフェクト達成！憲法制定のプロセス、天皇大権、民法典論争から地方自治制まで完全に頭に入っています！";
+                sound.playFanfare();
+            } else if (ratio >= 0.8) {
+                rankText = "S級：定期テスト・共通テスト上位レベル！";
+                rankClass = "bg-blue-500/20 text-blue-300 border-blue-500/50";
+                comment = "素晴らしい成績です！伊藤博文の渡欧や内閣制度創設の重要ポイントをほぼマスターしています！";
+                sound.playFanfare();
+            } else if (ratio >= 0.6) {
+                rankText = "A級：基本知識完成！";
+                rankClass = "bg-amber-500/20 text-amber-300 border-amber-500/50";
+                comment = "基本用語はしっかり定着しています。「民法典論争」や「地方制度の年号・公民要件」を整理するとさらに高得点が狙えます！";
+            } else {
+                rankText = "B級：プリントNo.49を再確認しよう！";
+                rankClass = "bg-slate-700 text-slate-300 border-slate-600";
+                comment = "人物（伊藤博文・穂積八束・山県有朋）と法規・制度のつながりを、下の復習ノートで復習してから再挑戦しよう！";
+            }
+
+            const badge = document.getElementById('rankBadge');
+            badge.innerText = rankText;
+            badge.className = `inline-block border font-black text-sm md:text-base px-6 py-2 rounded-full ${rankClass}`;
+            document.getElementById('resultComment').innerText = comment;
+
+            // Render Comprehensive Review List
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((ans, idx) => {
+                const item = document.createElement('div');
+                item.className = "pt-3 first:pt-0";
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="text-xs font-bold ${ans.isCorrect ? 'text-emerald-400' : 'text-rose-400'} flex items-center gap-1">
+                            ${ans.isCorrect ? '<i class="fa-solid fa-check"></i> 正解' : '<i class="fa-solid fa-xmark"></i> 不正解'} (問${idx+1})
+                        </span>
+                        <span class="text-xs bg-slate-800 text-sky-300 px-2 py-0.5 rounded border border-sky-900/50">${ans.category}</span>
+                    </div>
+                    <div class="text-sm font-bold text-white mb-1">${ans.question}</div>
+                    <div class="text-xs text-slate-300 mb-1">
+                        あなたの解答: <span class="${ans.isCorrect ? 'text-emerald-300' : 'text-rose-300 font-bold'}">${ans.userChoice}</span> 
+                        ${!ans.isCorrect ? `／ 正解: <span class="text-emerald-300 font-bold">${ans.correctChoice}</span>` : ''}
+                    </div>
+                    <div class="text-xs text-slate-400 bg-slate-950/60 p-2.5 rounded border border-slate-800 leading-relaxed">
+                        ${ans.explanation}
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+        }
+
+        function restartQuiz() {
+            startQuiz(isSpeedMode ? 'speed' : 'all');
+        }
+
+        function showStartScreen() {
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
